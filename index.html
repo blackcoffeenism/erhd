@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERHD Web App</title>
+    <link rel="stylesheet" href="style.css">
+    <style>.no-card-section { max-width: 600px; margin: 2rem auto; }</style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <div class="navbar-logo">ERHD</div>
+            <ul class="navbar-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#maps">Maps and Lots</a></li>
+                <li><a href="#documents">Documents</a></li>
+                <li><a href="#reports">Reports</a></li>
+            </ul>
+        </div>
+        <div class="navbar-right">
+            <button id="logout-btn" style="display:none;">Logout</button>
+        </div>
+    </nav>
+    <main>
+    <section id="auth-section" class="auth-section" style="display: block;">
+        <div class="auth-container">
+            <h2 id="auth-title">Login</h2>
+            <form id="auth-form">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" id="auth-submit">Login</button>
+                <p id="auth-toggle">Don't have an account? <a href="#" id="signup-link">Sign up</a></p>
+            </form>
+            <div id="auth-message"></div>
+        </div>
+    </section>
+    <section id="documents" class="documents-section no-card-section" style="display:none;">
+        <h2>Fact Sheet</h2>
+        <div class="fact-upload-area" id="fact-upload-area">
+            <p>Drag and drop a PDF file here, or click to select a file.</p>
+            <input type="file" id="fact-file" accept=".pdf,application/pdf" style="display:none;" />
+        </div>
+        <div id="fact-sheet-content-card" style="display:none; max-width:100%;"></div>
+    </section>
+    <section id="dashboard" class="dashboard-section" style="display:none;">
+            <div class="dashboard-single-column">
+                <div class="card updates-card floating-updates">
+                    <h2>Recent Updates</h2>
+                    <ul class="updates-list" id="updates-list">
+                        <li></li>
+                    </ul>
+                </div>
+                <div class="card summary-card">
+                    <h2>Summary</h2>
+                    <div class="summary-items">
+                        <div class="summary-item">
+                            <span class="summary-label">Available Lots</span>
+                            <span class="summary-value" id="available-lots">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Reserved Lots</span>
+                            <span class="summary-value" id="reserved-lots">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Sold Lots</span>
+                            <span class="summary-value" id="sold-lots">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Total Land Area</span>
+                            <span class="summary-value" id="total-area">0 m²</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card price-summary-card summary-card">
+                    <h2>Class Prices per sqm</h2>
+                    <div class="summary-items">
+                        <div class="summary-item">
+                            <span class="summary-label">Regular</span>
+                            <span class="summary-value" id="price-summary-regular">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Regular Corner</span>
+                            <span class="summary-value" id="price-summary-regular-corner">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Prime</span>
+                            <span class="summary-value" id="price-summary-prime">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Prime Corner</span>
+                            <span class="summary-value" id="price-summary-prime-corner">-</span>
+                        </div>
+                        <!-- Commercial removed from summary -->
+                    </div>
+                </div>
+                <div class="card map-upload-card">
+                    <h2>Map Upload</h2>
+                    <div class="upload-area" id="upload-area">
+                        <p>Drag and drop your map image file here, or click to select a file.</p>
+                        <input type="file" id="map-file" accept="image/*" style="display:none;" />
+                    </div>
+                </div>
+                <div class="card dev-files-upload-card">
+                    <h2>Upload Project Development Updates</h2>
+                    <div class="dev-upload-area" id="dev-upload-area">
+                        <p>Drag and drop images or videos here, or click to select files.</p>
+                        <input type="file" id="dev-files" accept="image/*,video/*" multiple style="display:none;" />
+                    </div>
+                </div>
+                <div class="card csv-upload-card">
+                    <h2>Upload Lots Details</h2>
+                    <div class="csv-upload-area" id="csv-upload-area">
+                        <p>Drag and drop your CSV file here, or click to select a file.</p>
+                        <input type="file" id="csv-file" accept=".csv" style="display:none;" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Maps and Lots page content goes here -->
+        <section id="reports" class="reports-section no-card-section" style="display:none;">
+            <div class="card report-summary-card summary-card">
+                <h2>Sales Summary</h2>
+                <div class="summary-items">
+                    <div class="summary-item">
+                        <span class="summary-label">Available Lots</span>
+                        <span class="summary-value" id="report-available-lots">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Reserved Lots</span>
+                        <span class="summary-value" id="report-reserved-lots">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Sold Lots</span>
+                        <span class="summary-value" id="report-sold-lots">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card report-status-changes-card summary-card">
+                <h2>Status Changes</h2>
+                <div class="date-range-filter" style="margin-bottom:1rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+                    <label style="display:flex; align-items:center; gap:0.5rem;">
+                        Start Date:
+                        <input type="date" id="status-start-date">
+                    </label>
+                    <label style="display:flex; align-items:center; gap:0.5rem;">
+                        End Date:
+                        <input type="date" id="status-end-date">
+                    </label>
+                    <button id="apply-status-filter" style="padding:0.5rem 1rem;">Apply</button>
+                </div>
+                <div id="report-status-changes-table-container">
+                    <table id="report-status-changes-table" style="width:100%;border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Lot No.</th>
+                                <th>From</th>
+                                <th>To</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Status changes will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+                <button id="download-report-pdf" style="margin-top:1rem;padding:0.6rem 1.5rem;">Download PDF</button>
+            </div>
+            <div class="card report-excel-card summary-card">
+                <h2>Download Latest Lots Table</h2>
+                <button id="download-excel" style="padding:0.6rem 1.5rem;">Download Excel</button>
+            </div>
+        </section>
+        <section id="maps" class="maps-section">
+            <div class="card dev-media-card" style="margin-top:2rem;">
+                <h2>Project Development Media</h2>
+                <div id="dev-media-marquee" class="dev-media-marquee">
+                    <!-- Media will be inserted here -->
+                </div>
+            </div>
+            <div class="card sales-map-card">
+                <h2>Sales Map View</h2>
+                <div id="sales-map-widget">
+                    <img id="sales-map-image" src="" alt="Sales Map" style="max-width:100%;border-radius:8px;display:none;" />
+                    <p id="sales-map-placeholder">No map uploaded yet.</p>
+                </div>
+            </div>
+            <div class="card class-prices-card" style="margin-top:1.5rem;">
+                <h2>Class Prices per sqm</h2>
+                <form id="class-prices-form" style="display:flex;flex-direction:column;gap:1rem;max-width:400px;">
+                    <label style="display:flex;align-items:center;gap:1rem;">
+                        <span style="min-width:120px;">Regular</span>
+                        <input type="number" min="0" step="0.01" id="price-regular" placeholder="Price per sqm" style="flex:1;padding:0.5rem;" />
+                    </label>
+                    <label style="display:flex;align-items:center;gap:1rem;">
+                        <span style="min-width:120px;">Regular Corner</span>
+                        <input type="number" min="0" step="0.01" id="price-regular-corner" placeholder="Price per sqm" style="flex:1;padding:0.5rem;" />
+                    </label>
+                    <label style="display:flex;align-items:center;gap:1rem;">
+                        <span style="min-width:120px;">Prime</span>
+                        <input type="number" min="0" step="0.01" id="price-prime" placeholder="Price per sqm" style="flex:1;padding:0.5rem;" />
+                    </label>
+                    <label style="display:flex;align-items:center;gap:1rem;">
+                        <span style="min-width:120px;">Prime Corner</span>
+                        <input type="number" min="0" step="0.01" id="price-prime-corner" placeholder="Price per sqm" style="flex:1;padding:0.5rem;" />
+                    </label>
+                    <!-- Commercial removed from form -->
+                    <button type="submit" style="margin-top:1rem;padding:0.6rem 1.5rem;">Save</button>
+                </form>
+            </div>
+            </div>
+            <div class="card lot-info-card">
+                <h2>Lot Information</h2>
+                <div class="lot-info-controls" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1rem;">
+                    <input type="text" id="lot-search" placeholder="Search..." style="padding:0.5rem 1rem;min-width:180px;">
+                    <select id="lot-status-filter" style="padding:0.5rem 1rem;">
+                        <option value="">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Reserved">Reserved</option>
+                        <option value="Sold">Sold</option>
+                    </select>
+                    <button id="add-lot-btn" style="padding:0.5rem 1.2rem;">Add Lot</button>
+                </div>
+                <div id="lot-info-table-container">
+                    <table id="lot-info-table" style="width:100%;border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th>Lot No.</th>
+                                <th>Class</th>
+                                <th>Lot Size</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Table rows will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="lot-info-pagination" style="display:flex;align-items:center;gap:1rem;justify-content:flex-end;margin-top:1rem;">
+                    <label for="lot-rows-per-page">Rows per page:</label>
+                    <select id="lot-rows-per-page" style="padding:0.3rem 0.7rem;">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                    <button id="lot-prev-page">Prev</button>
+                    <span id="lot-page-info">Page 1</span>
+                    <button id="lot-next-page">Next</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.7.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
